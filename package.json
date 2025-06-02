@@ -1,0 +1,13 @@
+{
+  "name": "securecorp-zero-trust",
+  "version": "1.0.0",
+  "description": "SecureCorp Zero-Trust Access Control System (Kerberos-inspired KDC + PDP + RBAC/ABAC)",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test --test-force-exit test/system.test.js",
+    "attacks": "node attacks/run-attacks.js"
+  },
+  "dependencies": { "express": "^4.19.2" },
+  "engines": { "node": ">=18" }
+}
