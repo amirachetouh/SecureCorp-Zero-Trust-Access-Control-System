@@ -1,0 +1,10 @@
+[
+  {"username":"alice","password":"Alice2004.","roles":["Admin"],"department":"IT","clearance":"secret","location":"internal"},
+  {"username":"gina","password":"Gina2003.","roles":["Admin"],"department":"IT","clearance":"secret","location":"internal"},
+  {"username":"bob","password":"Bob2005.","roles":["Manager"],"department":"HR","clearance":"confidential","location":"internal"},
+  {"username":"carol","password":"Carol2004.","roles":["Employee"],"department":"HR","clearance":"public","location":"internal"},
+  {"username":"dave","password":"Dave2003.","roles":["Manager"],"department":"Finance","clearance":"secret","location":"external"},
+  {"username":"erin","password":"Erin2001.","roles":["Manager"],"department":"Finance","clearance":"secret","location":"internal"},
+  {"username":"frank","password":"Frank2005.","roles":["Admin","Auditor"],"department":"IT","clearance":"secret","location":"internal"},
+  {"username":"heidi","password":"Heidi2002.","roles":["Employee"],"department":"Operations","clearance":"public","location":"internal"}
+]
