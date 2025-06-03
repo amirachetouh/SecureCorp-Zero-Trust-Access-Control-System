@@ -1,0 +1,57 @@
+{
+  "rbac": {
+    "hierarchy": { "Admin": ["Manager"], "Manager": ["Employee"] },
+    "permissions": {
+      "Employee": ["read"],
+      "Manager": ["write"],
+      "Admin": ["delete"],
+      "Auditor": ["read"]
+    },
+    "sod": { "static": [["Admin", "Auditor"]] }
+  },
+  "policies": [
+    {
+      "id": "P1-secret-external",
+      "description": "Secret resources are never accessible from an external location",
+      "effect": "deny",
+      "condition": { "resource.classification": "secret", "user.location": "external" }
+    },
+    {
+      "id": "P2-confidential-external",
+      "description": "External access restriction: no confidential resources from outside",
+      "effect": "deny",
+      "condition": { "resource.classification": "confidential", "user.location": "external" }
+    },
+    {
+      "id": "P3-before-hours",
+      "description": "Time-based access: before 08:00",
+      "effect": "deny",
+      "condition": { "env.hour": { "lt": 8 } }
+    },
+    {
+      "id": "P4-after-hours",
+      "description": "Time-based access: from 18:00",
+      "effect": "deny",
+      "condition": { "env.hour": { "gte": 18 } }
+    },
+    {
+      "id": "P5-department-isolation",
+      "description": "Users only access resources of their own department",
+      "effect": "deny",
+      "condition": { "resource.department": { "ne": "$user.department" } }
+    },
+    {
+      "id": "P6-clearance",
+      "description": "User clearance must be >= resource classification",
+      "effect": "deny",
+      "condition": { "user.clearanceLevel": { "lt": "$resource.classificationLevel" } }
+    },
+    {
+      "id": "P7-sod-creator-cannot-delete",
+      "description": "Dynamic Separation of Duties: the creator of a resource cannot delete it",
+      "effect": "deny",
+      "action": "delete",
+      "condition": { "resource.createdBy": "$user.username" }
+    }
+  ]
+}
