@@ -1,0 +1,25 @@
+# One container per component (zero-trust: separate processes, separate secrets)
+x-common: &common
+  build: .
+  environment: &env
+    HOST: 0.0.0.0
+    KEY_TGS: ${KEY_TGS:-dev-tgs-key}
+    KEY_RS: ${KEY_RS:-dev-rs-key}
+    PDP_SECRET: ${PDP_SECRET:-dev-pdp-shared-secret}
+    KDC_URL: http://kdc:4001
+    PDP_URL: http://pdp:4002
+    RS_URL: http://rs:4003
+services:
+  kdc:
+    <<: *common
+    command: ["node", "src/kdc.js"]
+    ports: ["4001:4001"]
+  pdp:
+    <<: *common
+    command: ["node", "src/pdp.js"]
+    volumes: ["./policies:/app/policies:ro"]
+  rs:
+    <<: *common
+    command: ["node", "src/resource.js"]
+    ports: ["4003:4003"]
+    depends_on: [kdc, pdp]
